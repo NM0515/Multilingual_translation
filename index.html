@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Your Language Here</title>
+    <meta name="description" content="A state-of-the-art multilingual translator supporting voice and text input.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons for Crisp, Modern UI Assets -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Tesseract.js for OCR -->
+    <script src="https://unpkg.com/tesseract.js@v4.1.1/dist/tesseract.min.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <!-- Background Animations -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="app-container">
+        <header class="app-header">
+            <div class="brand">
+                <i class="ph-fill ph-globe"></i>
+                <h1>Learn Your language here</h1>
+            </div>
+            <p>Seamless Multilingual Voice & Text Translation</p>
+        </header>
+
+        <main class="translator-box">
+            <!-- Language Controls -->
+            <div class="controls">
+                <div class="select-group">
+                    <select id="src-lang" aria-label="Source Language"></select>
+                    <i class="ph ph-caret-down select-icon"></i>
+                </div>
+
+                <button id="swap-btn" class="icon-btn swap-btn" aria-label="Swap Languages" title="Swap Languages">
+                    <i class="ph ph-arrows-left-right"></i>
+                </button>
+
+                <div class="select-group">
+                    <select id="tgt-lang" aria-label="Target Language"></select>
+                    <i class="ph ph-caret-down select-icon"></i>
+                </div>
+            </div>
+
+            <!-- Translation Areas -->
+            <div class="text-areas">
+                <!-- Source Box -->
+                <div class="area source-area">
+                    <textarea id="src-text" placeholder="Enter text or tap the microphone to speak..."
+                        spellcheck="false"></textarea>
+                    <div class="area-footer">
+                        <div class="tools">
+                            <button id="mic-btn" class="icon-btn" aria-label="Voice Input" title="Voice Input">
+                                <i class="ph-fill ph-microphone"></i>
+                            </button>
+                            <!-- Hidden image input -->
+                            <input type="file" id="image-upload" accept="image/*" style="display: none;">
+                            <button id="upload-btn" class="icon-btn" aria-label="Upload Image"
+                                title="Upload Image for text extraction">
+                                <i class="ph-fill ph-image"></i>
+                            </button>
+                            <span id="recording-status" class="status-indicator">Listening...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Target Box -->
+                <div class="area target-area">
+                    <textarea id="tgt-text" placeholder="Translation will appear here..." readonly></textarea>
+                    <div class="area-footer target-tools">
+                        <div class="tools">
+                            <button id="speak-btn" class="icon-btn" aria-label="Listen to Translation" title="Listen">
+                                <i class="ph-fill ph-speaker-high"></i>
+                            </button>
+                            <button id="copy-btn" class="icon-btn" aria-label="Copy Translation" title="Copy text">
+                                <i class="ph-fill ph-copy-simple"></i>
+                            </button>
+                        </div>
+                        <button id="history-btn" class="icon-btn" aria-label="Translation History" title="View History">
+                            <i class="ph-bold ph-clock-counter-clockwise"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Button -->
+            <button id="translate-btn" class="primary-btn">
+                <span>Translate Now</span>
+                <i class="ph-bold ph-arrow-right"></i>
+            </button>
+
+            <!-- History Panel -->
+            <div id="history-panel" class="history-panel hidden">
+                <div class="history-header">
+                    <h3>Recent Translations</h3>
+                    <button id="close-history-btn" class="icon-btn"><i class="ph-bold ph-x"></i></button>
+                </div>
+                <ul id="history-list" class="history-list">
+                    <!-- History items injected here -->
+                </ul>
+                <button id="clear-history-btn" class="clear-btn">Clear History</button>
+            </div>
+        </main>
+
+        <!-- Extra Action Controls -->
+        <div class="extra-actions">
+            <button id="bottom-history-btn" class="secondary-btn btn-blue">
+                <i class="ph-bold ph-clock-counter-clockwise"></i>
+                <span>View History</span>
+            </button>
+            <button id="export-btn" class="secondary-btn btn-green">
+                <i class="ph-bold ph-download-simple"></i>
+                <span>Export History</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
