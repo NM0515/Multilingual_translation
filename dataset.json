@@ -1,0 +1,38 @@
+{
+    "en-US": {
+        "hello": {
+            "es-ES": "Hola",
+            "fr-FR": "Bonjour",
+            "de-DE": "Hallo",
+            "hi-IN": "नमस्ते",
+            "te-IN": "హలో"
+        },
+        "good morning": {
+            "es-ES": "Buenos días",
+            "fr-FR": "Bonjour",
+            "de-DE": "Guten Morgen",
+            "hi-IN": "शुभ प्रभात",
+            "te-IN": "శుభోదయం"
+        },
+        "how are you": {
+            "es-ES": "¿Cómo estás?",
+            "fr-FR": "Comment ça va?",
+            "de-DE": "Wie geht es dir?",
+            "hi-IN": "आप कैसे हैं?",
+            "te-IN": "మీరు ఎలా ఉన్నారు?"
+        },
+        "thank you": {
+            "es-ES": "Gracias",
+            "fr-FR": "Merci",
+            "de-DE": "Danke",
+            "hi-IN": "धन्यवाद",
+            "te-IN": "ధన్యవాదాలు"
+        },
+        "what is your name": {
+            "es-ES": "¿Cómo te llamas?",
+            "fr-FR": "Comment tu t'appelles?",
+            "hi-IN": "आपका नाम क्या है?",
+            "te-IN": "మీ పేరు ఏమిటి?"
+        }
+    }
+}
